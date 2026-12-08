@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Activity,
   Check,
+  ChevronDown,
   Copy,
   Play,
   Plus,
@@ -20,9 +21,11 @@ import type {
 import { SCENARIO_META } from '../utils/datasetGenerator';
 import { generateBenchmarkMarkdown } from '../utils/markdownExport';
 import { BenchmarkChart } from './BenchmarkChart';
+import type { ThemeMode } from '../hooks/useTheme';
 
 interface BenchmarkTabProps {
   dataset: NetflixShow[];
+  theme: ThemeMode;
 }
 
 const DEFAULT_PRESET_SIZES = [100, 250, 500, 750, 1000, 2500, 5000, 10000];
@@ -42,7 +45,7 @@ function sortNumbersAsc(nums: number[]): number[] {
   return arr;
 }
 
-export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
+export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
   const workerRef = useRef<Worker | null>(null);
 
   const [availableSizes, setAvailableSizes] = useState<number[]>(
@@ -212,17 +215,17 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
   return (
     <div className="space-y-6">
       {/* Benchmark Config Card */}
-      <section className="rounded-lg border border-[#262626] bg-[#141414] p-5 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-[#262626]">
+      <section className="rounded-lg border border-border-subtle bg-surface p-5 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-border-subtle">
           <div>
-            <h2 className="text-sm font-semibold text-[#F5F5F5]">
+            <h2 className="text-sm font-semibold text-ink-primary">
               Konfigurasi Benchmark Otomatis (Web Worker)
             </h2>
-            <p className="text-xs text-[#A3A3A3] mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Menguji Insertion Sort vs Merge Sort pada 3 skenario (Best, Average, Worst) secara non-blocking.
             </p>
           </div>
-          <span className="font-mono text-[11px] text-[#737373] tabular-nums">
+          <span className="font-mono text-[11px] text-ink-subtle tabular-nums">
             {selectedSizes.length} ukuran terpilih · {selectedSizes.length * 3 * 2} eksekusi
           </span>
         </div>
@@ -230,7 +233,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
         {/* Size Checklist */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <label className="text-[11px] font-medium uppercase tracking-wider text-[#A3A3A3]">
+            <label className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
               Ukuran Data Uji (n)
             </label>
             <button
@@ -240,7 +243,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
                 setAvailableSizes(DEFAULT_PRESET_SIZES);
                 setSelectedSizes(DEFAULT_PRESET_SIZES);
               }}
-              className="text-[11px] text-[#A3A3A3] hover:text-[#F5F5F5] underline underline-offset-2 cursor-pointer disabled:opacity-40"
+              className="text-[11px] text-ink-muted hover:text-ink-primary underline underline-offset-2 cursor-pointer disabled:opacity-40"
             >
               Reset Default
             </button>
@@ -255,8 +258,8 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
                   key={size}
                   className={`inline-flex items-center rounded-md border text-xs font-mono tabular-nums transition-colors ${
                     checked
-                      ? 'border-[#E50914] bg-[#E50914]/15 text-[#F5F5F5]'
-                      : 'border-[#262626] bg-[#0A0A0A] text-[#A3A3A3]'
+                      ? 'border-[#E50914] bg-[#E50914]/15 text-ink-primary'
+                      : 'border-border-subtle bg-canvas text-ink-muted'
                   }`}
                 >
                   <label className="inline-flex items-center gap-2 px-2.5 py-1.5 cursor-pointer select-none">
@@ -273,7 +276,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
                     <button
                       type="button"
                       onClick={() => handleRemoveCustomSize(size)}
-                      className="pr-2 pl-0.5 text-[#737373] hover:text-[#F5F5F5] cursor-pointer"
+                      className="pr-2 pl-0.5 text-ink-subtle hover:text-ink-primary cursor-pointer"
                       aria-label={`Hapus ukuran ${size}`}
                     >
                       <X className="w-3 h-3" />
@@ -286,12 +289,12 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
         </div>
 
         {/* Custom Size + Order + Run */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 items-end">
           {/* Custom Size Input */}
           <div className="space-y-1.5">
             <label
               htmlFor="custom-size-input"
-              className="block text-[11px] font-medium uppercase tracking-wider text-[#A3A3A3]"
+              className="block text-[11px] font-medium uppercase tracking-wider text-ink-muted"
             >
               Tambah Ukuran Kustom
             </label>
@@ -311,13 +314,13 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
                     handleAddCustomSize();
                   }
                 }}
-                className="flex-1 rounded-md border border-[#262626] bg-[#0A0A0A] px-3 py-2 font-mono text-xs text-[#F5F5F5] placeholder:text-[#737373] focus:border-[#E50914] focus:outline-none disabled:opacity-50"
+                className="flex-1 h-[38px] rounded-md border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink-primary placeholder:text-ink-subtle focus:border-[#E50914] focus:outline-none disabled:opacity-50"
               />
               <button
                 type="button"
                 disabled={isRunning || !customSizeInput.trim()}
                 onClick={handleAddCustomSize}
-                className="inline-flex items-center gap-1 rounded-md border border-[#262626] bg-[#0A0A0A] hover:bg-[#1E1E1E] disabled:opacity-40 px-3 py-2 text-xs font-medium text-[#F5F5F5] transition-colors cursor-pointer"
+                className="inline-flex h-[38px] items-center gap-1 rounded-md border border-border-subtle bg-canvas hover:bg-surface-hover disabled:opacity-40 px-3 text-xs font-medium text-ink-primary transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Tambah
@@ -329,20 +332,23 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
           <div className="space-y-1.5">
             <label
               htmlFor="benchmark-order"
-              className="block text-[11px] font-medium uppercase tracking-wider text-[#A3A3A3]"
+              className="block text-[11px] font-medium uppercase tracking-wider text-ink-muted"
             >
               Arah Pengurutan Target
             </label>
-            <select
-              id="benchmark-order"
-              value={order}
-              disabled={isRunning}
-              onChange={(e) => setOrder(e.target.value as SortOrder)}
-              className="w-full rounded-md border border-[#262626] bg-[#0A0A0A] px-3 py-2 text-xs text-[#F5F5F5] focus:border-[#E50914] focus:outline-none disabled:opacity-50"
-            >
-              <option value="desc">Terbaru → Terlama (DESC)</option>
-              <option value="asc">Terlama → Terbaru (ASC)</option>
-            </select>
+            <div className="relative">
+              <select
+                id="benchmark-order"
+                value={order}
+                disabled={isRunning}
+                onChange={(e) => setOrder(e.target.value as SortOrder)}
+                className="w-full h-[38px] appearance-none rounded-md border border-border-subtle bg-canvas pl-3 pr-9 text-xs text-ink-primary focus:border-[#E50914] focus:outline-none disabled:opacity-50 cursor-pointer"
+              >
+                <option value="desc">Terbaru → Terlama (DESC)</option>
+                <option value="asc">Terlama → Terbaru (ASC)</option>
+              </select>
+              <ChevronDown className="w-4 h-4 text-ink-muted pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+            </div>
           </div>
 
           {/* Run / Cancel Button */}
@@ -351,7 +357,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
               <button
                 type="button"
                 onClick={handleCancelBenchmark}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-[#E50914]/60 bg-[#E50914]/15 hover:bg-[#E50914]/25 px-4 py-2 text-xs font-semibold text-[#FF6B73] transition-colors cursor-pointer"
+                className="w-full h-[38px] inline-flex items-center justify-center gap-2 rounded-md border border-[#E50914]/60 bg-[#E50914]/15 hover:bg-[#E50914]/25 px-4 text-xs font-semibold text-[#DC2626] dark:text-[#FF6B73] transition-colors cursor-pointer"
               >
                 <Square className="w-3.5 h-3.5 fill-current" />
                 Batalkan Benchmark
@@ -361,7 +367,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
                 type="button"
                 disabled={dataset.length === 0 || selectedSizes.length < 2}
                 onClick={handleRunBenchmark}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#E50914] hover:bg-[#F40612] disabled:opacity-40 disabled:cursor-not-allowed px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
+                className="w-full h-[38px] inline-flex items-center justify-center gap-2 rounded-md bg-[#E50914] hover:bg-[#F40612] disabled:opacity-40 disabled:cursor-not-allowed px-4 text-xs font-semibold text-white transition-colors cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 Jalankan Benchmark (3 Skenario)
@@ -372,9 +378,9 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
 
         {/* Progress Bar */}
         {isRunning && progress && (
-          <div className="rounded-md border border-[#262626] bg-[#0A0A0A] p-3.5 space-y-2">
+          <div className="rounded-md border border-border-subtle bg-canvas p-3.5 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-[#F5F5F5]">
+              <div className="flex items-center gap-2 text-ink-primary">
                 <Activity className="w-3.5 h-3.5 text-[#E50914]" />
                 <span>
                   {SCENARIO_META[progress.currentScenario].shortLabel} ·{' '}
@@ -384,11 +390,11 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
                   · {progress.currentAlgorithm}
                 </span>
               </div>
-              <span className="font-mono text-[#A3A3A3] tabular-nums">
+              <span className="font-mono text-ink-muted tabular-nums">
                 {progress.completedSteps}/{progress.totalSteps} ({progressPercent}%)
               </span>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-[#262626] overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-active-pill overflow-hidden">
               <div
                 className="h-full bg-[#E50914] transition-all duration-150"
                 style={{ width: `${progressPercent}%` }}
@@ -398,7 +404,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
         )}
 
         {errorMessage && (
-          <div className="rounded-md border border-[#E50914]/40 bg-[#E50914]/10 px-3.5 py-2.5 text-xs text-[#FCA5A5]">
+          <div className="rounded-md border border-[#E50914]/40 bg-[#E50914]/10 px-3.5 py-2.5 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
             {errorMessage}
           </div>
         )}
@@ -409,7 +415,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
         <section className="space-y-5">
           {/* Scenario Selector + Copy Markdown */}
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-            <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#262626] bg-[#141414] p-1">
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-border-subtle bg-surface p-1">
               {SCENARIOS.map((sc) => (
                 <button
                   key={sc}
@@ -418,7 +424,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
                   className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     activeScenario === sc
                       ? 'bg-[#E50914] text-white'
-                      : 'text-[#A3A3A3] hover:text-[#F5F5F5]'
+                      : 'text-ink-muted hover:text-ink-primary'
                   }`}
                 >
                   {SCENARIO_META[sc].label}
@@ -430,16 +436,16 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
               <button
                 type="button"
                 onClick={() => handleCopyMarkdown('active')}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#262626] bg-[#141414] hover:bg-[#1E1E1E] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer"
               >
                 {copiedMode === 'active' ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     Tersalin (Skenario Ini)
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-[#A3A3A3]" />
+                    <Copy className="w-3.5 h-3.5 text-ink-muted" />
                     Copy Tabel Skenario Ini
                   </>
                 )}
@@ -448,11 +454,11 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
               <button
                 type="button"
                 onClick={() => handleCopyMarkdown('all')}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#262626] bg-[#141414] hover:bg-[#1E1E1E] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer"
               >
                 {copiedMode === 'all' ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     Semua Tabel Tersalin!
                   </>
                 ) : (
@@ -465,7 +471,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
             </div>
           </div>
 
-          <p className="text-xs text-[#A3A3A3]">
+          <p className="text-xs text-ink-muted">
             {SCENARIO_META[activeScenario].description}
           </p>
 
@@ -478,6 +484,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
               metric="time"
               points={activePoints}
               exportFileName={`running-time-${activeScenario}-case.png`}
+              theme={theme}
             />
 
             <BenchmarkChart
@@ -487,16 +494,17 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
               metric="comparisons"
               points={activePoints}
               exportFileName={`comparisons-${activeScenario}-case.png`}
+              theme={theme}
             />
           </div>
 
           {/* Numeric Summary Table */}
-          <div className="rounded-lg border border-[#262626] bg-[#141414] overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#262626] flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#D4D4D4]">
+          <div className="rounded-lg border border-border-subtle bg-surface overflow-hidden">
+            <div className="px-4 py-3 border-b border-border-subtle flex items-center justify-between">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
                 Tabel Ringkasan — {SCENARIO_META[activeScenario].label}
               </h3>
-              <span className="font-mono text-[11px] text-[#737373]">
+              <span className="font-mono text-[11px] text-ink-subtle">
                 Order: {lastRunOrder.toUpperCase()}
               </span>
             </div>
@@ -504,7 +512,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#262626] bg-[#0F0F0F] text-[11px] font-medium uppercase tracking-wider text-[#A3A3A3]">
+                  <tr className="border-b border-border-subtle bg-surface-alt text-[11px] font-medium uppercase tracking-wider text-ink-muted">
                     <th className="py-2.5 pl-4 pr-3">Ukuran (n)</th>
                     <th className="py-2.5 px-3 text-right">
                       Insertion Time (ms)
@@ -519,7 +527,7 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#262626]/70 font-mono text-xs tabular-nums">
+                <tbody className="divide-y divide-border-subtle/70 font-mono text-xs tabular-nums">
                   {activePoints.map((pt) => {
                     const ratio =
                       pt.mergeTimeMs > 0
@@ -528,24 +536,24 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
                     return (
                       <tr
                         key={pt.size}
-                        className="hover:bg-[#1A1A1A] transition-colors"
+                        className="hover:bg-row-hover transition-colors"
                       >
-                        <td className="py-2.5 pl-4 pr-3 font-semibold text-[#F5F5F5]">
+                        <td className="py-2.5 pl-4 pr-3 font-semibold text-ink-primary">
                           {pt.size.toLocaleString('id-ID')}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-[#FF6B73]">
+                        <td className="py-2.5 px-3 text-right text-[#DC2626] dark:text-[#FF6B73]">
                           {pt.insertionTimeMs.toFixed(4)}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-[#38BDF8]">
+                        <td className="py-2.5 px-3 text-right text-[#0284C7] dark:text-[#38BDF8]">
                           {pt.mergeTimeMs.toFixed(4)}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-[#D4D4D4]">
+                        <td className="py-2.5 px-3 text-right text-ink-secondary">
                           {pt.insertionComparisons.toLocaleString('id-ID')}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-[#D4D4D4]">
+                        <td className="py-2.5 px-3 text-right text-ink-secondary">
                           {pt.mergeComparisons.toLocaleString('id-ID')}
                         </td>
-                        <td className="py-2.5 pl-3 pr-4 text-right text-[#A3A3A3]">
+                        <td className="py-2.5 pl-3 pr-4 text-right text-ink-muted">
                           {ratio > 0 ? `${ratio.toFixed(2)}x` : '—'}
                         </td>
                       </tr>
@@ -557,13 +565,13 @@ export function BenchmarkTab({ dataset }: BenchmarkTabProps) {
           </div>
         </section>
       ) : (
-        <section className="rounded-lg border border-dashed border-[#262626] bg-[#141414]/50 p-10 text-center space-y-2">
-          <p className="text-sm font-medium text-[#D4D4D4]">
+        <section className="rounded-lg border border-dashed border-border-subtle bg-surface/50 p-10 text-center space-y-2">
+          <p className="text-sm font-medium text-ink-secondary">
             Belum ada data benchmark
           </p>
-          <p className="text-xs text-[#737373] max-w-md mx-auto">
+          <p className="text-xs text-ink-subtle max-w-md mx-auto">
             Pilih ukuran data di atas lalu klik{' '}
-            <span className="text-[#F5F5F5]">Jalankan Benchmark (3 Skenario)</span>{' '}
+            <span className="text-ink-primary">Jalankan Benchmark (3 Skenario)</span>{' '}
             untuk membandingkan waktu eksekusi dan jumlah perbandingan antara
             Insertion Sort dan Merge Sort secara otomatis.
           </p>

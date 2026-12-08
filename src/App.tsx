@@ -3,6 +3,7 @@ import { AlertCircle, Sparkles } from 'lucide-react';
 import { Header, type ActiveTab } from './components/Header';
 import { CatalogTab } from './components/CatalogTab';
 import { BenchmarkTab } from './components/BenchmarkTab';
+import { useTheme } from './hooks/useTheme';
 import type { NetflixShow } from './types/netflix';
 import {
   generateFallbackSampleDataset,
@@ -11,6 +12,7 @@ import {
 } from './utils/csvParser';
 
 export function App() {
+  const { theme, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<ActiveTab>('catalog');
   const [dataset, setDataset] = useState<NetflixShow[]>([]);
   const [datasetSource, setDatasetSource] = useState<string | null>(null);
@@ -76,7 +78,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5] flex flex-col">
+    <div className="min-h-screen bg-canvas text-ink-primary flex flex-col">
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -85,23 +87,25 @@ export function App() {
         skippedRows={skippedRows}
         isLoadingDataset={isLoadingDataset}
         onUploadCsv={handleUploadCsv}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {loadNotice && (
-          <div className="rounded-lg border border-[#262626] bg-[#141414] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="rounded-lg border border-border-subtle bg-surface p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-start gap-3">
               <AlertCircle className="w-4 h-4 text-[#E50914] mt-0.5 shrink-0" />
               <div className="space-y-0.5 text-xs">
-                <p className="font-medium text-[#F5F5F5]">{loadNotice}</p>
-                <p className="text-[#A3A3A3]">
+                <p className="font-medium text-ink-primary">{loadNotice}</p>
+                <p className="text-ink-muted">
                   Letakkan file{' '}
-                  <code className="font-mono text-[#D4D4D4]">
+                  <code className="font-mono text-ink-secondary">
                     netflix_titles.csv
                   </code>{' '}
                   di folder{' '}
-                  <code className="font-mono text-[#D4D4D4]">public/data/</code>
-                  , gunakan tombol <strong className="text-[#E5E5E5]">Upload CSV</strong> di kanan atas, atau coba dengan dataset simulasi.
+                  <code className="font-mono text-ink-secondary">public/data/</code>
+                  , gunakan tombol <strong className="text-ink-primary">Upload CSV</strong> di kanan atas, atau coba dengan dataset simulasi.
                 </p>
               </div>
             </div>
@@ -110,7 +114,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleUseSimulatedDataset}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#262626] bg-[#0A0A0A] hover:bg-[#1E1E1E] px-3.5 py-2 text-xs font-medium text-[#F5F5F5] transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-canvas hover:bg-surface-hover px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors cursor-pointer shrink-0"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#E50914]" />
                 Gunakan Dataset Simulasi
@@ -120,16 +124,16 @@ export function App() {
         )}
 
         <div className={activeTab === 'catalog' ? 'block' : 'hidden'}>
-          <CatalogTab dataset={dataset} />
+          <CatalogTab dataset={dataset} isLoadingDataset={isLoadingDataset} />
         </div>
 
         <div className={activeTab === 'benchmark' ? 'block' : 'hidden'}>
-          <BenchmarkTab dataset={dataset} />
+          <BenchmarkTab dataset={dataset} theme={theme} />
         </div>
       </main>
 
-      <footer className="border-t border-[#262626] bg-[#0A0A0A] py-4 mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-[#737373]">
+      <footer className="border-t border-border-subtle bg-canvas py-4 mt-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-ink-subtle">
           <span>
             Tugas Besar Analisis Kompleksitas Algoritma (AKA) — Strategy Pattern
             (Insertion Sort vs Merge Sort)
