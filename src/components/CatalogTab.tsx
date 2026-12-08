@@ -233,7 +233,7 @@ export function CatalogTab({
                 className="w-full h-[46px] appearance-none rounded-md border border-border-subtle bg-canvas pl-3 pr-9 text-xs text-ink-primary focus:border-[#E50914] focus:outline-none cursor-pointer"
               >
                 <option value="average">Average Case (Acak)</option>
-                <option value="best">Best Case (Hampir Terurut)</option>
+                <option value="best">Best Case (Sudah Terurut)</option>
                 <option value="worst">Worst Case (Terurut Terbalik)</option>
               </select>
               <ChevronDown className="w-4 h-4 text-ink-muted pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
