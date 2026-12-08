@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -14,6 +14,7 @@ import {
 import { Line } from 'react-chartjs-2';
 import { Download } from 'lucide-react';
 import type { BenchmarkPoint } from '../types/netflix';
+import type { ThemeMode } from '../hooks/useTheme';
 
 ChartJS.register(
   CategoryScale,
@@ -25,18 +26,6 @@ ChartJS.register(
   Legend
 );
 
-const darkCanvasBackgroundPlugin: Plugin<'line'> = {
-  id: 'darkCanvasBackground',
-  beforeDraw: (chart) => {
-    const { ctx, width, height } = chart;
-    ctx.save();
-    ctx.globalCompositeOperation = 'destination-over';
-    ctx.fillStyle = '#141414';
-    ctx.fillRect(0, 0, width, height);
-    ctx.restore();
-  },
-};
-
 interface BenchmarkChartProps {
   title: string;
   subtitle: string;
@@ -44,6 +33,7 @@ interface BenchmarkChartProps {
   metric: 'time' | 'comparisons';
   points: BenchmarkPoint[];
   exportFileName: string;
+  theme: ThemeMode;
 }
 
 export function BenchmarkChart({
@@ -53,8 +43,32 @@ export function BenchmarkChart({
   metric,
   points,
   exportFileName,
+  theme,
 }: BenchmarkChartProps) {
   const chartRef = useRef<ChartJS<'line'> | null>(null);
+  const themeRef = useRef<ThemeMode>(theme);
+  themeRef.current = theme;
+
+  const isDark = theme === 'dark';
+
+  const canvasBackgroundPlugin = useMemo<Plugin<'line'>>(
+    () => ({
+      id: 'canvasBackground',
+      beforeDraw: (chart) => {
+        const { ctx, width, height } = chart;
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = themeRef.current === 'dark' ? '#141414' : '#FFFFFF';
+        ctx.fillRect(0, 0, width, height);
+        ctx.restore();
+      },
+    }),
+    []
+  );
+
+  useEffect(() => {
+    chartRef.current?.update();
+  }, [theme]);
 
   const labels = points.map((p) => p.size.toLocaleString('id-ID'));
 
@@ -64,6 +78,10 @@ export function BenchmarkChart({
   const mergeValues = points.map((p) =>
     metric === 'time' ? Number(p.mergeTimeMs.toFixed(4)) : p.mergeComparisons
   );
+
+  const mergeColor = isDark ? '#38BDF8' : '#0284C7';
+  const gridColor = isDark ? '#262626' : '#E4E4E7';
+  const tickColor = isDark ? '#A3A3A3' : '#52525B';
 
   const data = {
     labels,
@@ -81,8 +99,8 @@ export function BenchmarkChart({
       {
         label: 'Merge Sort (Rekursif)',
         data: mergeValues,
-        borderColor: '#38BDF8',
-        backgroundColor: '#38BDF8',
+        borderColor: mergeColor,
+        backgroundColor: mergeColor,
         borderWidth: 2,
         pointRadius: 3.5,
         pointHoverRadius: 5.5,
@@ -109,10 +127,10 @@ export function BenchmarkChart({
     },
     plugins: {
       title: {
-        display: true,
+        display: false,
         text: `${title} — ${subtitle}`,
         align: 'start',
-        color: '#E5E5E5',
+        color: isDark ? '#E5E5E5' : '#111827',
         font: {
           family: 'Inter, sans-serif',
           size: 13,
@@ -126,7 +144,7 @@ export function BenchmarkChart({
         position: 'top',
         align: 'end',
         labels: {
-          color: '#D4D4D4',
+          color: isDark ? '#D4D4D4' : '#374151',
           usePointStyle: true,
           pointStyle: 'circle',
           boxWidth: 8,
@@ -138,10 +156,10 @@ export function BenchmarkChart({
         },
       },
       tooltip: {
-        backgroundColor: '#0A0A0A',
-        titleColor: '#F5F5F5',
-        bodyColor: '#D4D4D4',
-        borderColor: '#262626',
+        backgroundColor: isDark ? '#0A0A0A' : '#FFFFFF',
+        titleColor: isDark ? '#F5F5F5' : '#111827',
+        bodyColor: isDark ? '#D4D4D4' : '#374151',
+        borderColor: gridColor,
         borderWidth: 1,
         padding: 10,
         titleFont: {
@@ -170,7 +188,7 @@ export function BenchmarkChart({
         title: {
           display: true,
           text: 'Ukuran Data (n)',
-          color: '#A3A3A3',
+          color: tickColor,
           font: {
             family: 'Inter, sans-serif',
             size: 11,
@@ -178,17 +196,17 @@ export function BenchmarkChart({
           },
         },
         ticks: {
-          color: '#A3A3A3',
+          color: tickColor,
           font: {
             family: 'JetBrains Mono, monospace',
             size: 11,
           },
         },
         grid: {
-          color: '#262626',
+          color: gridColor,
         },
         border: {
-          color: '#262626',
+          color: gridColor,
         },
       },
       y: {
@@ -196,7 +214,7 @@ export function BenchmarkChart({
         title: {
           display: true,
           text: yAxisLabel,
-          color: '#A3A3A3',
+          color: tickColor,
           font: {
             family: 'Inter, sans-serif',
             size: 11,
@@ -204,7 +222,7 @@ export function BenchmarkChart({
           },
         },
         ticks: {
-          color: '#A3A3A3',
+          color: tickColor,
           font: {
             family: 'JetBrains Mono, monospace',
             size: 11,
@@ -224,10 +242,10 @@ export function BenchmarkChart({
           },
         },
         grid: {
-          color: '#262626',
+          color: gridColor,
         },
         border: {
-          color: '#262626',
+          color: gridColor,
         },
       },
     },
@@ -236,7 +254,20 @@ export function BenchmarkChart({
   const handleDownloadPng = () => {
     const chart = chartRef.current;
     if (!chart) return;
+
+    const titlePlugin = chart.options.plugins?.title;
+    if (titlePlugin) {
+      titlePlugin.display = true;
+      chart.update('none');
+    }
+
     const dataUrl = chart.toBase64Image('image/png', 1);
+
+    if (titlePlugin) {
+      titlePlugin.display = false;
+      chart.update('none');
+    }
+
     const link = document.createElement('a');
     link.href = dataUrl;
     link.download = exportFileName;
@@ -244,28 +275,28 @@ export function BenchmarkChart({
   };
 
   return (
-    <div className="rounded-lg border border-[#262626] bg-[#141414] p-4 flex flex-col gap-3">
+    <div className="rounded-lg border border-border-subtle bg-surface p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-[#F5F5F5]">{title}</h3>
-          <p className="text-xs text-[#737373]">{subtitle}</p>
+          <h3 className="text-sm font-semibold text-ink-primary">{title}</h3>
+          <p className="text-xs text-ink-subtle">{subtitle}</p>
         </div>
         <button
           type="button"
           onClick={handleDownloadPng}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#262626] bg-[#0A0A0A] hover:bg-[#1E1E1E] hover:border-[#3A3A3A] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-canvas hover:bg-surface-hover hover:border-border-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer shrink-0"
         >
-          <Download className="w-3.5 h-3.5 text-[#A3A3A3]" />
+          <Download className="w-3.5 h-3.5 text-ink-muted" />
           Download Grafik (PNG)
         </button>
       </div>
 
-      <div className="h-[320px] sm:h-[360px] w-full rounded border border-[#262626]/60 bg-[#141414] p-2">
+      <div className="h-[320px] sm:h-[360px] w-full rounded border border-border-subtle/60 bg-surface p-2">
         <Line
           ref={chartRef}
           data={data}
           options={options}
-          plugins={[darkCanvasBackgroundPlugin]}
+          plugins={[canvasBackgroundPlugin]}
         />
       </div>
     </div>

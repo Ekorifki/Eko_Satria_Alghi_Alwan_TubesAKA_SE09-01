@@ -16,22 +16,22 @@ export function MetricCard({
   icon,
 }: MetricCardProps) {
   return (
-    <div className="rounded-lg border border-[#262626] bg-[#141414] p-4 flex flex-col justify-between gap-2">
+    <div className="rounded-lg border border-border-subtle bg-surface p-4 flex flex-col justify-between gap-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium uppercase tracking-wider text-[#A3A3A3]">
+        <span className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
           {label}
         </span>
-        {icon && <span className="text-[#737373]">{icon}</span>}
+        {icon && <span className="text-ink-subtle">{icon}</span>}
       </div>
       <div
         className={`font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums ${
-          accent ? 'text-[#E50914]' : 'text-[#F5F5F5]'
+          accent ? 'text-[#E50914]' : 'text-ink-primary'
         }`}
       >
         {value}
       </div>
       {sublabel && (
-        <span className="text-xs text-[#737373] leading-snug">{sublabel}</span>
+        <span className="text-xs text-ink-subtle leading-snug">{sublabel}</span>
       )}
     </div>
   );
