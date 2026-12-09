@@ -10,6 +10,7 @@ import {
   Layers,
   Play,
   Search,
+  X,
 } from 'lucide-react';
 import {
   CatalogSorter,
@@ -159,15 +160,23 @@ export function CatalogTab({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 items-end">
           {/* Algoritma */}
-          <div className="space-y-1.5">
-            <label className="block text-[11px] font-medium uppercase tracking-wider text-ink-muted">
+          <div className="space-y-1.5 min-w-0">
+            <span
+              id="algorithm-group-label"
+              className="block text-[11px] font-medium uppercase tracking-wider text-ink-muted"
+            >
               Algoritma
-            </label>
-            <div className="grid grid-cols-2 gap-1.5 h-[46px] rounded-md border border-border-subtle bg-canvas p-1">
+            </span>
+            <div
+              role="group"
+              aria-labelledby="algorithm-group-label"
+              className="grid grid-cols-2 gap-1.5 h-[46px] rounded-md border border-border-subtle bg-canvas p-1"
+            >
               <button
                 type="button"
+                aria-pressed={selectedAlgorithm === 'insertion'}
                 onClick={() => setSelectedAlgorithm('insertion')}
-                className={`h-full rounded px-2.5 text-xs font-medium leading-tight flex flex-col items-center justify-center transition-colors cursor-pointer ${
+                className={`h-full rounded px-2.5 text-xs font-medium leading-tight flex flex-col items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 ${
                   selectedAlgorithm === 'insertion'
                     ? 'bg-active-pill text-ink-primary'
                     : 'text-ink-muted hover:text-ink-primary'
@@ -180,8 +189,9 @@ export function CatalogTab({
               </button>
               <button
                 type="button"
+                aria-pressed={selectedAlgorithm === 'merge'}
                 onClick={() => setSelectedAlgorithm('merge')}
-                className={`h-full rounded px-2.5 text-xs font-medium leading-tight flex flex-col items-center justify-center transition-colors cursor-pointer ${
+                className={`h-full rounded px-2.5 text-xs font-medium leading-tight flex flex-col items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 ${
                   selectedAlgorithm === 'merge'
                     ? 'bg-active-pill text-ink-primary'
                     : 'text-ink-muted hover:text-ink-primary'
@@ -208,7 +218,7 @@ export function CatalogTab({
                 id="catalog-order"
                 value={order}
                 onChange={(e) => setOrder(e.target.value as SortOrder)}
-                className="w-full h-[46px] appearance-none rounded-md border border-border-subtle bg-canvas pl-3 pr-9 text-xs text-ink-primary focus:border-[#E50914] focus:outline-none cursor-pointer"
+                className="w-full h-[46px] appearance-none rounded-md border border-border-subtle bg-canvas pl-3 pr-9 text-xs text-ink-primary focus:border-netflix focus:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 cursor-pointer"
               >
                 <option value="desc">Terbaru → Terlama (DESC)</option>
                 <option value="asc">Terlama → Terbaru (ASC)</option>
@@ -230,7 +240,7 @@ export function CatalogTab({
                 id="catalog-scenario"
                 value={scenario}
                 onChange={(e) => setScenario(e.target.value as ScenarioType)}
-                className="w-full h-[46px] appearance-none rounded-md border border-border-subtle bg-canvas pl-3 pr-9 text-xs text-ink-primary focus:border-[#E50914] focus:outline-none cursor-pointer"
+                className="w-full h-[46px] appearance-none rounded-md border border-border-subtle bg-canvas pl-3 pr-9 text-xs text-ink-primary focus:border-netflix focus:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 cursor-pointer"
               >
                 <option value="average">Average Case (Acak)</option>
                 <option value="best">Best Case (Hampir Terurut)</option>
@@ -256,7 +266,7 @@ export function CatalogTab({
               step={50}
               value={sampleSize}
               onChange={(e) => setSampleSize(Number(e.target.value))}
-              className="w-full h-[46px] rounded-md border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink-primary tabular-nums focus:border-[#E50914] focus:outline-none"
+              className="w-full h-[46px] rounded-md border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink-primary tabular-nums focus:border-netflix focus:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
             />
           </div>
         </div>
@@ -270,9 +280,9 @@ export function CatalogTab({
                 key={preset}
                 type="button"
                 onClick={() => setSampleSize(preset)}
-                className={`rounded border px-2 py-1 font-mono text-[11px] tabular-nums transition-colors cursor-pointer ${
+                className={`rounded border px-2.5 py-1.5 font-mono text-[11px] tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 ${
                   sampleSize === preset
-                    ? 'border-[#E50914] bg-[#E50914]/15 text-ink-primary'
+                    ? 'border-netflix bg-netflix/15 text-ink-primary'
                     : 'border-border-subtle bg-canvas text-ink-muted hover:border-border-hover hover:text-ink-primary'
                 }`}
               >
@@ -290,13 +300,20 @@ export function CatalogTab({
             type="button"
             disabled={isLoadingDataset || dataset.length === 0}
             onClick={handleRunSort}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#E50914] hover:bg-[#F40612] disabled:opacity-40 disabled:cursor-not-allowed px-5 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-netflix hover:bg-netflix-hover disabled:opacity-40 disabled:cursor-not-allowed px-5 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             Jalankan Pengurutan
           </button>
         </div>
       </section>
+
+      {/* Screen-reader live status */}
+      <div className="sr-only" aria-live="polite">
+        {lastRun
+          ? `Pengurutan selesai menggunakan ${lastRun.algorithm.name} untuk ${lastRun.sampleSize} data dalam ${lastRun.result.executionTimeMs.toFixed(4)} milidetik.`
+          : ''}
+      </div>
 
       {/* Real-time Metrics */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -364,7 +381,7 @@ export function CatalogTab({
       <section className="rounded-lg border border-border-subtle bg-surface overflow-hidden">
         <div className="p-4 border-b border-border-subtle flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div className="flex items-center gap-2">
-            <ArrowDownUp className="w-4 h-4 text-[#E50914]" />
+            <ArrowDownUp className="w-4 h-4 text-netflix" />
             <h3 className="text-sm font-semibold text-ink-primary">
               {lastRun ? 'Hasil Pengurutan Katalog' : 'Pratinjau Katalog Netflix'}
             </h3>
@@ -377,31 +394,50 @@ export function CatalogTab({
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Search */}
-            <div className="relative flex-1 sm:flex-initial">
+            <div className="relative flex-1 sm:flex-initial min-w-0">
               <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
+                aria-label="Cari judul, genre, atau tahun rilis"
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
                 placeholder="Cari judul, genre, tahun..."
-                className="w-full sm:w-60 rounded-md border border-border-subtle bg-canvas pl-8 pr-3 py-1.5 text-xs text-ink-primary placeholder:text-ink-subtle focus:border-[#E50914] focus:outline-none"
+                className="w-full sm:w-60 rounded-md border border-border-subtle bg-canvas pl-8 pr-8 py-1.5 text-xs text-ink-primary placeholder:text-ink-subtle focus:border-netflix focus:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  aria-label="Hapus pencarian"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setCurrentPage(1);
+                  }}
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded text-ink-subtle hover:text-ink-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
 
             {/* Type Filter */}
-            <div className="flex items-center rounded-md border border-border-subtle bg-canvas p-0.5 text-xs">
+            <div
+              role="group"
+              aria-label="Filter tipe tontonan"
+              className="flex items-center gap-0.5 rounded-md border border-border-subtle bg-canvas p-0.5 text-xs"
+            >
               {(['all', 'Movie', 'TV Show'] as const).map((t) => (
                 <button
                   key={t}
                   type="button"
+                  aria-pressed={typeFilter === t}
                   onClick={() => {
                     setTypeFilter(t);
                     setCurrentPage(1);
                   }}
-                  className={`rounded px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                  className={`rounded px-2.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 ${
                     typeFilter === t
                       ? 'bg-active-pill text-ink-primary'
                       : 'text-ink-muted hover:text-ink-primary'
@@ -429,7 +465,7 @@ export function CatalogTab({
             <tbody className="divide-y divide-border-subtle/70 text-xs">
               {isLoadingDataset ? (
                 SKELETON_ROWS.map((rowIdx) => (
-                  <tr key={`skeleton-${rowIdx}`} className="animate-pulse">
+                  <tr key={`skeleton-${rowIdx}`} className="animate-pulse motion-reduce:animate-none">
                     <td className="py-3.5 pl-4 pr-3">
                       <div className="h-3.5 w-6 rounded bg-active-pill/80" />
                     </td>
@@ -472,7 +508,10 @@ export function CatalogTab({
                       <td className="py-3 pl-4 pr-3 font-mono text-ink-subtle tabular-nums">
                         {rowNum}
                       </td>
-                      <td className="py-3 px-3 font-medium text-ink-primary max-w-xs truncate">
+                      <td
+                        className="py-3 px-3 font-medium text-ink-primary max-w-xs truncate"
+                        title={show.title}
+                      >
                         {show.title}
                       </td>
                       <td className="py-3 px-3 font-mono font-semibold text-ink-primary tabular-nums">
@@ -483,17 +522,20 @@ export function CatalogTab({
                           className={`inline-flex items-center rounded px-2 py-0.5 text-[11px] font-medium border ${
                             show.type === 'Movie'
                               ? 'border-border-subtle bg-surface-hover text-ink-secondary'
-                              : 'border-[#E50914]/30 bg-[#E50914]/10 text-[#DC2626] dark:text-[#FF6B73]'
+                              : 'border-netflix/30 bg-netflix/10 text-[#DC2626] dark:text-[#FF6B73]'
                           }`}
                         >
                           {show.type}
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-ink-muted max-w-sm truncate">
-                        {show.listed_in}
+                      <td
+                        className="py-3 px-3 text-ink-muted max-w-sm truncate"
+                        title={show.listed_in || undefined}
+                      >
+                        {show.listed_in || '—'}
                       </td>
                       <td className="py-3 pl-3 pr-4 text-right font-mono text-[11px] text-ink-subtle whitespace-nowrap">
-                        {show.rating} · {show.duration}
+                        {show.rating || '—'} · {show.duration || '—'}
                       </td>
                     </tr>
                   );
@@ -525,7 +567,7 @@ export function CatalogTab({
               type="button"
               disabled={safePage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface hover:bg-surface-hover disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1.5 text-xs text-ink-primary cursor-pointer"
+              className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface hover:bg-surface-hover disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1.5 text-xs text-ink-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               Prev
@@ -537,7 +579,7 @@ export function CatalogTab({
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface hover:bg-surface-hover disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1.5 text-xs text-ink-primary cursor-pointer"
+              className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface hover:bg-surface-hover disabled:opacity-40 disabled:cursor-not-allowed px-2.5 py-1.5 text-xs text-ink-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
             >
               Next
               <ChevronRight className="w-3.5 h-3.5" />

@@ -93,9 +93,12 @@ export function App() {
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {loadNotice && (
-          <div className="rounded-lg border border-border-subtle bg-surface p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div
+            role="alert"
+            className="rounded-lg border border-border-subtle bg-surface p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          >
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-[#E50914] mt-0.5 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-netflix mt-0.5 shrink-0" />
               <div className="space-y-0.5 text-xs">
                 <p className="font-medium text-ink-primary">{loadNotice}</p>
                 <p className="text-ink-muted">
@@ -114,20 +117,30 @@ export function App() {
               <button
                 type="button"
                 onClick={handleUseSimulatedDataset}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-canvas hover:bg-surface-hover px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-canvas hover:bg-surface-hover px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#E50914]" />
+                <Sparkles className="w-3.5 h-3.5 text-netflix" />
                 Gunakan Dataset Simulasi
               </button>
             )}
           </div>
         )}
 
-        <div className={activeTab === 'catalog' ? 'block' : 'hidden'}>
+        <div
+          id="panel-catalog"
+          role="tabpanel"
+          aria-labelledby="tab-catalog"
+          className={activeTab === 'catalog' ? 'block' : 'hidden'}
+        >
           <CatalogTab dataset={dataset} isLoadingDataset={isLoadingDataset} />
         </div>
 
-        <div className={activeTab === 'benchmark' ? 'block' : 'hidden'}>
+        <div
+          id="panel-benchmark"
+          role="tabpanel"
+          aria-labelledby="tab-benchmark"
+          className={activeTab === 'benchmark' ? 'block' : 'hidden'}
+        >
           <BenchmarkTab dataset={dataset} theme={theme} />
         </div>
       </main>

@@ -50,6 +50,9 @@ export function BenchmarkChart({
   themeRef.current = theme;
 
   const isDark = theme === 'dark';
+  const mergeColor = isDark ? '#38BDF8' : '#0284C7';
+  const gridColor = isDark ? '#262626' : '#E4E4E7';
+  const tickColor = isDark ? '#A3A3A3' : '#52525B';
 
   const canvasBackgroundPlugin = useMemo<Plugin<'line'>>(
     () => ({
@@ -70,46 +73,44 @@ export function BenchmarkChart({
     chartRef.current?.update();
   }, [theme]);
 
-  const labels = points.map((p) => p.size.toLocaleString('id-ID'));
+  const data = useMemo(() => {
+    const labels = points.map((p) => p.size.toLocaleString('id-ID'));
+    const insertionValues = points.map((p) =>
+      metric === 'time' ? Number(p.insertionTimeMs.toFixed(4)) : p.insertionComparisons
+    );
+    const mergeValues = points.map((p) =>
+      metric === 'time' ? Number(p.mergeTimeMs.toFixed(4)) : p.mergeComparisons
+    );
 
-  const insertionValues = points.map((p) =>
-    metric === 'time' ? Number(p.insertionTimeMs.toFixed(4)) : p.insertionComparisons
-  );
-  const mergeValues = points.map((p) =>
-    metric === 'time' ? Number(p.mergeTimeMs.toFixed(4)) : p.mergeComparisons
-  );
+    return {
+      labels,
+      datasets: [
+        {
+          label: 'Insertion Sort (Iteratif)',
+          data: insertionValues,
+          borderColor: '#E50914',
+          backgroundColor: '#E50914',
+          borderWidth: 2,
+          pointRadius: 3.5,
+          pointHoverRadius: 5.5,
+          tension: 0.2,
+        },
+        {
+          label: 'Merge Sort (Rekursif)',
+          data: mergeValues,
+          borderColor: mergeColor,
+          backgroundColor: mergeColor,
+          borderWidth: 2,
+          pointRadius: 3.5,
+          pointHoverRadius: 5.5,
+          tension: 0.2,
+        },
+      ],
+    };
+  }, [points, metric, mergeColor]);
 
-  const mergeColor = isDark ? '#38BDF8' : '#0284C7';
-  const gridColor = isDark ? '#262626' : '#E4E4E7';
-  const tickColor = isDark ? '#A3A3A3' : '#52525B';
-
-  const data = {
-    labels,
-    datasets: [
-      {
-        label: 'Insertion Sort (Iteratif)',
-        data: insertionValues,
-        borderColor: '#E50914',
-        backgroundColor: '#E50914',
-        borderWidth: 2,
-        pointRadius: 3.5,
-        pointHoverRadius: 5.5,
-        tension: 0.2,
-      },
-      {
-        label: 'Merge Sort (Rekursif)',
-        data: mergeValues,
-        borderColor: mergeColor,
-        backgroundColor: mergeColor,
-        borderWidth: 2,
-        pointRadius: 3.5,
-        pointHoverRadius: 5.5,
-        tension: 0.2,
-      },
-    ],
-  };
-
-  const options: ChartOptions<'line'> = {
+  const options = useMemo<ChartOptions<'line'>>(
+    () => ({
     responsive: true,
     maintainAspectRatio: false,
     animation: false,
@@ -249,7 +250,7 @@ export function BenchmarkChart({
         },
       },
     },
-  };
+  }), [title, subtitle, yAxisLabel, metric, isDark, gridColor, tickColor]);
 
   const handleDownloadPng = () => {
     const chart = chartRef.current;
@@ -284,7 +285,7 @@ export function BenchmarkChart({
         <button
           type="button"
           onClick={handleDownloadPng}
-          className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-canvas hover:bg-surface-hover hover:border-border-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-canvas hover:bg-surface-hover hover:border-border-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
         >
           <Download className="w-3.5 h-3.5 text-ink-muted" />
           Download Grafik (PNG)

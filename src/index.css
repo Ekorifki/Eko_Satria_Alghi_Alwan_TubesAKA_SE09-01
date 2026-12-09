@@ -35,7 +35,7 @@
   --theme-text-primary: #f5f5f5;
   --theme-text-secondary: #d4d4d4;
   --theme-text-muted: #a3a3a3;
-  --theme-text-subtle: #737373;
+  --theme-text-subtle: #8c8c8c;
   --theme-header-bg: rgba(10, 10, 10, 0.95);
   --theme-scrollbar-track: #0a0a0a;
   --theme-scrollbar-thumb: #262626;
@@ -68,7 +68,19 @@
     background-color: var(--theme-canvas);
     color: var(--theme-text-primary);
     font-family: var(--font-sans);
-    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html,
+    body {
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-netflix);
   }
 
   /* Custom subtle scrollbar */
