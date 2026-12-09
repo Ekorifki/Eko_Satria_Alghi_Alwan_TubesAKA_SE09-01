@@ -124,7 +124,11 @@ export function App() {
         )}
 
         <div className={activeTab === 'catalog' ? 'block' : 'hidden'}>
-          <CatalogTab dataset={dataset} isLoadingDataset={isLoadingDataset} />
+          <CatalogTab
+            dataset={dataset}
+            isLoadingDataset={isLoadingDataset}
+            theme={theme}
+          />
         </div>
 
         <div className={activeTab === 'benchmark' ? 'block' : 'hidden'}>

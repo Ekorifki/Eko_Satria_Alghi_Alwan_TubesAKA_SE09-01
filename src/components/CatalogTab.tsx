@@ -30,10 +30,13 @@ import {
   prepareSampleData,
 } from '../utils/datasetGenerator';
 import { MetricCard } from './MetricCard';
+import { SortingVisualizer } from './SortingVisualizer';
+import type { ThemeMode } from '../hooks/useTheme';
 
 interface CatalogTabProps {
   dataset: NetflixShow[];
   isLoadingDataset?: boolean;
+  theme: ThemeMode;
 }
 
 const ITEMS_PER_PAGE = 20;
@@ -43,6 +46,7 @@ const SKELETON_ROWS = Array.from({ length: 8 }, (_, idx) => idx);
 export function CatalogTab({
   dataset,
   isLoadingDataset = false,
+  theme,
 }: CatalogTabProps) {
   const strategiesRef = useRef<Record<AlgorithmId, SortStrategy>>({
     insertion: new InsertionSortStrategy(),
@@ -143,21 +147,7 @@ export function CatalogTab({
     <div className="space-y-6">
       {/* Control Panel */}
       <section className="rounded-lg border border-border-subtle bg-surface p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-border-subtle">
-          <div>
-            <h2 className="text-sm font-semibold text-ink-primary">
-              Konfigurasi Pengurutan
-            </h2>
-            <p className="text-xs text-ink-muted mt-0.5">
-              Pilih strategi algoritma, arah urutan tahun rilis, ukuran sampel, dan skenario input.
-            </p>
-          </div>
-          <span className="font-mono text-[11px] text-ink-subtle">
-            Strategy: {activeStrategy.name} ({activeStrategy.paradigm})
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
           {/* Algoritma */}
           <div className="space-y-1.5">
             <label className="block text-[11px] font-medium uppercase tracking-wider text-ink-muted">
@@ -233,7 +223,7 @@ export function CatalogTab({
                 className="w-full h-[46px] appearance-none rounded-md border border-border-subtle bg-canvas pl-3 pr-9 text-xs text-ink-primary focus:border-[#E50914] focus:outline-none cursor-pointer"
               >
                 <option value="average">Average Case (Acak)</option>
-                <option value="best">Best Case (Hampir Terurut)</option>
+                <option value="best">Best Case (Sudah Terurut)</option>
                 <option value="worst">Worst Case (Terurut Terbalik)</option>
               </select>
               <ChevronDown className="w-4 h-4 text-ink-muted pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
@@ -309,8 +299,8 @@ export function CatalogTab({
           }
           sublabel={
             lastRun
-              ? `${lastRun.algorithm.name} (${lastRun.algorithm.paradigm})`
-              : 'Tekan Jalankan Pengurutan untuk mengukur'
+              ? lastRun.algorithm.name
+              : 'Klik Jalankan Pengurutan'
           }
           accent={Boolean(lastRun)}
           icon={<Clock className="w-4 h-4" />}
@@ -326,7 +316,7 @@ export function CatalogTab({
           sublabel={
             lastRun
               ? SCENARIO_META[lastRun.scenario].shortLabel
-              : 'Total operasi perbandingan kunci'
+              : 'Operasi perbandingan'
           }
           icon={<GitCompare className="w-4 h-4" />}
         />
@@ -341,9 +331,9 @@ export function CatalogTab({
           sublabel={
             lastRun
               ? lastRun.isBootstrapped
-                ? 'Mode Bootstrap (duplikasi data asli)'
-                : 'Mode Sampling dari dataset asli'
-              : `Dataset tersedia: ${dataset.length.toLocaleString('id-ID')} entri`
+                ? 'Bootstrap data asli'
+                : 'Sampling data asli'
+              : `${dataset.length.toLocaleString('id-ID')} entri tersedia`
           }
           icon={<Layers className="w-4 h-4" />}
         />
@@ -351,14 +341,18 @@ export function CatalogTab({
         <MetricCard
           label="Kompleksitas Teoritis"
           value={complexityForCurrentScenario}
-          sublabel={`Space: ${complexitySpace} · Best ${
-            (lastRun ? lastRun.algorithm : activeStrategy).complexity.best
-          } / Worst ${
-            (lastRun ? lastRun.algorithm : activeStrategy).complexity.worst
-          }`}
+          sublabel={`Space: ${complexitySpace}`}
           icon={<Cpu className="w-4 h-4" />}
         />
       </section>
+
+      {/* Simulasi Visual Side-by-Side (Iteratif vs Rekursif) */}
+      <SortingVisualizer
+        dataset={dataset}
+        order={order}
+        scenario={scenario}
+        theme={theme}
+      />
 
       {/* Catalog Table */}
       <section className="rounded-lg border border-border-subtle bg-surface overflow-hidden">

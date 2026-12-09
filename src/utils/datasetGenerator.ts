@@ -62,7 +62,7 @@ export function prepareSampleData(
 
 /**
  * Menghasilkan dataset uji sesuai 3 skenario analisis kompleksitas:
- * 1. best (Hampir Terurut): terurut sesuai targetOrder, lalu ~3% elemen terakhir diacak/dipertukarkan.
+ * 1. best (Sudah Terurut): terurut sempurna sesuai targetOrder (0 inversi, Best Case O(n) untuk Insertion Sort).
  * 2. average (Acak): diacak penuh dengan Fisher-Yates shuffle.
  * 3. worst (Terurut Terbalik): diurutkan berlawanan arah dari targetOrder.
  */
@@ -84,21 +84,8 @@ export function generateScenarioData(
     return helperMergeSort.sort(baseData, oppositeOrder).sortedData;
   }
 
-  // Best Case (Hampir Terurut): terurut sesuai targetOrder, lalu ~3% elemen akhir diberi gangguan
-  const sorted = helperMergeSort.sort(baseData, targetOrder).sortedData;
-  const n = sorted.length;
-  const tailCount = Math.max(1, Math.min(Math.round(n * 0.03), n));
-  const tailStart = n - tailCount;
-
-  // Ambil elemen acak dari keseluruhan rentang untuk ditempatkan di bagian akhir (mensimulasikan ~3% data baru masuk)
-  for (let i = tailStart; i < n; i++) {
-    const randomSourceIdx = Math.floor(Math.random() * n);
-    const temp = sorted[i];
-    sorted[i] = sorted[randomSourceIdx];
-    sorted[randomSourceIdx] = temp;
-  }
-
-  return sorted;
+  // Best Case (Sudah Terurut): terurut sempurna sesuai targetOrder (0 inversi)
+  return helperMergeSort.sort(baseData, targetOrder).sortedData;
 }
 
 export const SCENARIO_META: Record<
@@ -106,10 +93,10 @@ export const SCENARIO_META: Record<
   { label: string; shortLabel: string; description: string }
 > = {
   best: {
-    label: 'Best Case (Hampir Terurut)',
+    label: 'Best Case (Sudah Terurut)',
     shortLabel: 'Best Case',
     description:
-      'Data sudah terurut sesuai target, lalu ~3% data baru ditambahkan/diacak di bagian akhir.',
+      'Data sudah terurut sempurna sesuai target urutan (0 inversi, skenario optimal Insertion Sort O(n)).',
   },
   average: {
     label: 'Average Case (Acak)',

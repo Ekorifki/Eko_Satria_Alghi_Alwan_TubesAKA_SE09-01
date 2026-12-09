@@ -22,8 +22,8 @@ Aplikasi web interaktif berbasis **React + Vite + TypeScript + Tailwind CSS** un
 
 3. **Tab 2 — Benchmark & Grafik Analisis**
    - Eksekusi benchmark otomatis di **Web Worker** (UI tetap responsif dengan progress bar).
-   - Preset ukuran data `100, 250, 500, 750, 1000, 2500, 5000, 10000` serta dukungan ukuran kustom.
-   - Pengujian serentak untuk 3 skenario: **Best Case (Hampir Terurut)**, **Average Case (Acak)**, dan **Worst Case (Terurut Terbalik)**.
+   - Preset ukuran data `100, 250, 500, 750, 1000, 2500, 5000, 10000, 25000` serta dukungan ukuran kustom.
+   - Pengujian serentak untuk 3 skenario: **Best Case (Sudah Terurut)**, **Average Case (Acak)**, dan **Worst Case (Terurut Terbalik)**.
    - Grafik interaktif **Running Time vs n** dan **Jumlah Perbandingan vs n** dengan fitur **Download Grafik (PNG)** dan **Copy Tabel Markdown**.
 
 ---
@@ -105,7 +105,7 @@ Aplikasi web interaktif berbasis **React + Vite + TypeScript + Tailwind CSS** un
 
 > Tempelkan hasil dari tombol **Copy Tabel Markdown** pada Tab Benchmark di bawah ini.
 
-### Best Case (Hampir Terurut)
+### Best Case (Sudah Terurut)
 *(Belum diisi)*
 
 ### Average Case (Acak)
