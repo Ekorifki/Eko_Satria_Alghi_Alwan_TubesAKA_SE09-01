@@ -243,7 +243,7 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
                 setAvailableSizes(DEFAULT_PRESET_SIZES);
                 setSelectedSizes(DEFAULT_PRESET_SIZES);
               }}
-              className="text-[11px] text-ink-muted hover:text-ink-primary underline underline-offset-2 cursor-pointer disabled:opacity-40"
+              className="text-[11px] text-ink-muted hover:text-ink-primary underline underline-offset-2 cursor-pointer disabled:opacity-40 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
             >
               Reset Default
             </button>
@@ -258,7 +258,7 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
                   key={size}
                   className={`inline-flex items-center rounded-md border text-xs font-mono tabular-nums transition-colors ${
                     checked
-                      ? 'border-[#E50914] bg-[#E50914]/15 text-ink-primary'
+                      ? 'border-netflix bg-netflix/15 text-ink-primary'
                       : 'border-border-subtle bg-canvas text-ink-muted'
                   }`}
                 >
@@ -268,7 +268,7 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
                       checked={checked}
                       disabled={isRunning}
                       onChange={() => toggleSize(size)}
-                      className="accent-[#E50914] w-3.5 h-3.5 cursor-pointer"
+                      className="accent-netflix w-3.5 h-3.5 cursor-pointer"
                     />
                     {size.toLocaleString('id-ID')}
                   </label>
@@ -276,10 +276,10 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
                     <button
                       type="button"
                       onClick={() => handleRemoveCustomSize(size)}
-                      className="pr-2 pl-0.5 text-ink-subtle hover:text-ink-primary cursor-pointer"
+                      className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-r text-ink-subtle hover:text-ink-primary hover:bg-surface-hover cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
                       aria-label={`Hapus ukuran ${size}`}
                     >
-                      <X className="w-3 h-3" />
+                      <X className="w-3.5 h-3.5" />
                     </button>
                   )}
                 </div>
@@ -314,13 +314,13 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
                     handleAddCustomSize();
                   }
                 }}
-                className="flex-1 h-[38px] rounded-md border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink-primary placeholder:text-ink-subtle focus:border-[#E50914] focus:outline-none disabled:opacity-50"
+                className="flex-1 min-w-0 h-[38px] rounded-md border border-border-subtle bg-canvas px-3 font-mono text-xs text-ink-primary placeholder:text-ink-subtle focus:border-netflix focus:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 disabled:opacity-50"
               />
               <button
                 type="button"
                 disabled={isRunning || !customSizeInput.trim()}
                 onClick={handleAddCustomSize}
-                className="inline-flex h-[38px] items-center gap-1 rounded-md border border-border-subtle bg-canvas hover:bg-surface-hover disabled:opacity-40 px-3 text-xs font-medium text-ink-primary transition-colors cursor-pointer"
+                className="inline-flex h-[38px] items-center gap-1 rounded-md border border-border-subtle bg-canvas hover:bg-surface-hover disabled:opacity-40 px-3 text-xs font-medium text-ink-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Tambah
@@ -342,7 +342,7 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
                 value={order}
                 disabled={isRunning}
                 onChange={(e) => setOrder(e.target.value as SortOrder)}
-                className="w-full h-[38px] appearance-none rounded-md border border-border-subtle bg-canvas pl-3 pr-9 text-xs text-ink-primary focus:border-[#E50914] focus:outline-none disabled:opacity-50 cursor-pointer"
+                className="w-full h-[38px] appearance-none rounded-md border border-border-subtle bg-canvas pl-3 pr-9 text-xs text-ink-primary focus:border-netflix focus:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 disabled:opacity-50 cursor-pointer"
               >
                 <option value="desc">Terbaru → Terlama (DESC)</option>
                 <option value="asc">Terlama → Terbaru (ASC)</option>
@@ -357,7 +357,7 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
               <button
                 type="button"
                 onClick={handleCancelBenchmark}
-                className="w-full h-[38px] inline-flex items-center justify-center gap-2 rounded-md border border-[#E50914]/60 bg-[#E50914]/15 hover:bg-[#E50914]/25 px-4 text-xs font-semibold text-[#DC2626] dark:text-[#FF6B73] transition-colors cursor-pointer"
+                className="w-full h-[38px] inline-flex items-center justify-center gap-2 rounded-md border border-netflix/60 bg-netflix/15 hover:bg-netflix/25 px-4 text-xs font-semibold text-[#DC2626] dark:text-[#FF6B73] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
               >
                 <Square className="w-3.5 h-3.5 fill-current" />
                 Batalkan Benchmark
@@ -367,7 +367,7 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
                 type="button"
                 disabled={dataset.length === 0 || selectedSizes.length < 2}
                 onClick={handleRunBenchmark}
-                className="w-full h-[38px] inline-flex items-center justify-center gap-2 rounded-md bg-[#E50914] hover:bg-[#F40612] disabled:opacity-40 disabled:cursor-not-allowed px-4 text-xs font-semibold text-white transition-colors cursor-pointer"
+                className="w-full h-[38px] inline-flex items-center justify-center gap-2 rounded-md bg-netflix hover:bg-netflix-hover disabled:opacity-40 disabled:cursor-not-allowed px-4 text-xs font-semibold text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 Jalankan Benchmark (3 Skenario)
@@ -381,7 +381,7 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
           <div className="rounded-md border border-border-subtle bg-canvas p-3.5 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 text-ink-primary">
-                <Activity className="w-3.5 h-3.5 text-[#E50914]" />
+                <Activity className="w-3.5 h-3.5 text-netflix" />
                 <span>
                   {SCENARIO_META[progress.currentScenario].shortLabel} ·{' '}
                   <span className="font-mono">
@@ -394,9 +394,16 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
                 {progress.completedSteps}/{progress.totalSteps} ({progressPercent}%)
               </span>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-active-pill overflow-hidden">
+            <div
+              role="progressbar"
+              aria-label="Progres benchmark"
+              aria-valuenow={progressPercent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              className="h-1.5 w-full rounded-full bg-active-pill overflow-hidden"
+            >
               <div
-                className="h-full bg-[#E50914] transition-all duration-150"
+                className="h-full bg-netflix transition-all duration-150 motion-reduce:transition-none"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -404,7 +411,10 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
         )}
 
         {errorMessage && (
-          <div className="rounded-md border border-[#E50914]/40 bg-[#E50914]/10 px-3.5 py-2.5 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
+          <div
+            role="alert"
+            className="rounded-md border border-netflix/40 bg-netflix/10 px-3.5 py-2.5 text-xs text-[#B91C1C] dark:text-[#FCA5A5]"
+          >
             {errorMessage}
           </div>
         )}
@@ -415,15 +425,20 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
         <section className="space-y-5">
           {/* Scenario Selector + Copy Markdown */}
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-            <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-border-subtle bg-surface p-1">
+            <div
+              role="group"
+              aria-label="Pilih skenario benchmark"
+              className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-border-subtle bg-surface p-1"
+            >
               {SCENARIOS.map((sc) => (
                 <button
                   key={sc}
                   type="button"
+                  aria-pressed={activeScenario === sc}
                   onClick={() => setActiveScenario(sc)}
-                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 ${
                     activeScenario === sc
-                      ? 'bg-[#E50914] text-white'
+                      ? 'bg-netflix text-white'
                       : 'text-ink-muted hover:text-ink-primary'
                   }`}
                 >
@@ -433,10 +448,13 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <span className="sr-only" aria-live="polite">
+                {copiedMode ? 'Tabel Markdown berhasil disalin ke clipboard.' : ''}
+              </span>
               <button
                 type="button"
                 onClick={() => handleCopyMarkdown('active')}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
               >
                 {copiedMode === 'active' ? (
                   <>
@@ -454,7 +472,7 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
               <button
                 type="button"
                 onClick={() => handleCopyMarkdown('all')}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
               >
                 {copiedMode === 'all' ? (
                   <>
@@ -463,7 +481,7 @@ export function BenchmarkTab({ dataset, theme }: BenchmarkTabProps) {
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-[#E50914]" />
+                    <Copy className="w-3.5 h-3.5 text-netflix" />
                     Copy Tabel Markdown (Semua)
                   </>
                 )}
