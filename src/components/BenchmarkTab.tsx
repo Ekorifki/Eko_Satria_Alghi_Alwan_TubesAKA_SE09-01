@@ -28,7 +28,7 @@ interface BenchmarkTabProps {
   theme: ThemeMode;
 }
 
-const DEFAULT_PRESET_SIZES = [100, 250, 500, 750, 1000, 2500, 5000, 10000];
+const DEFAULT_PRESET_SIZES = [100, 250, 500, 750, 1000, 2500, 5000, 10000, 25000];
 const SCENARIOS: ScenarioType[] = ['best', 'average', 'worst'];
 
 function sortNumbersAsc(nums: number[]): number[] {

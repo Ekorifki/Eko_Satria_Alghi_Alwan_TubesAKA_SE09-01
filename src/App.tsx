@@ -132,7 +132,11 @@ export function App() {
           aria-labelledby="tab-catalog"
           className={activeTab === 'catalog' ? 'block' : 'hidden'}
         >
-          <CatalogTab dataset={dataset} isLoadingDataset={isLoadingDataset} />
+          <CatalogTab
+            dataset={dataset}
+            isLoadingDataset={isLoadingDataset}
+            theme={theme}
+          />
         </div>
 
         <div
