@@ -42,9 +42,9 @@ export function Header({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top bar */}
         <div className="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="mt-0.5 h-8 w-1 rounded-full bg-[#E50914] shrink-0" />
-            <div>
+          <div className="flex items-start gap-3 min-w-0">
+            <div className="mt-0.5 h-8 w-1 rounded-full bg-netflix shrink-0" />
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-lg font-semibold tracking-tight text-ink-primary">
                   Netflix Catalog Sorter
@@ -62,7 +62,7 @@ export function Header({
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <div className="flex items-center gap-2 rounded-md border border-border-subtle bg-surface px-3 py-1.5 text-xs">
-              <Database className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
+              <Database className="w-3.5 h-3.5 text-netflix shrink-0" />
               {isLoadingDataset ? (
                 <span className="text-ink-muted">Memuat dataset...</span>
               ) : datasetCount > 0 ? (
@@ -93,13 +93,14 @@ export function Header({
               ref={fileInputRef}
               type="file"
               accept=".csv,text/csv"
+              aria-label="Unggah file CSV dataset Netflix"
               onChange={handleFileChange}
               className="hidden"
             />
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover hover:border-border-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover hover:border-border-hover px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
             >
               <Upload className="w-3.5 h-3.5 text-ink-muted" />
               Upload CSV
@@ -118,7 +119,7 @@ export function Header({
                   ? 'Beralih ke Light Mode'
                   : 'Beralih ke Dark Mode'
               }
-              className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover hover:border-border-hover px-2.5 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface hover:bg-surface-hover hover:border-border-hover px-2.5 py-1.5 text-xs font-medium text-ink-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70"
             >
               {theme === 'dark' ? (
                 <>
@@ -136,13 +137,21 @@ export function Header({
         </div>
 
         {/* Tab navigation */}
-        <nav className="flex items-center gap-6 -mb-px" aria-label="Tabs">
+        <nav
+          className="flex items-center gap-6 -mb-px"
+          role="tablist"
+          aria-label="Navigasi Utama"
+        >
           <button
+            id="tab-catalog"
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'catalog'}
+            aria-controls="panel-catalog"
             onClick={() => onTabChange('catalog')}
-            className={`inline-flex items-center gap-2 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-2 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 rounded-t ${
               activeTab === 'catalog'
-                ? 'border-[#E50914] text-ink-primary'
+                ? 'border-netflix text-ink-primary'
                 : 'border-transparent text-ink-muted hover:text-ink-secondary'
             }`}
           >
@@ -151,11 +160,15 @@ export function Header({
           </button>
 
           <button
+            id="tab-benchmark"
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'benchmark'}
+            aria-controls="panel-benchmark"
             onClick={() => onTabChange('benchmark')}
-            className={`inline-flex items-center gap-2 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-2 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-netflix/70 rounded-t ${
               activeTab === 'benchmark'
-                ? 'border-[#E50914] text-ink-primary'
+                ? 'border-netflix text-ink-primary'
                 : 'border-transparent text-ink-muted hover:text-ink-secondary'
             }`}
           >

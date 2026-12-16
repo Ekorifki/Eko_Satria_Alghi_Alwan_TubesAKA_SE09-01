@@ -25,7 +25,7 @@ export function MetricCard({
       </div>
       <div
         className={`font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums ${
-          accent ? 'text-[#E50914]' : 'text-ink-primary'
+          accent ? 'text-netflix' : 'text-ink-primary'
         }`}
       >
         {value}
